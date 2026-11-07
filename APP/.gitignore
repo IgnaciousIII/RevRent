@@ -32,6 +32,11 @@ dist
 
 # Environment files (comprehensive coverage)
 
+# Application secrets
+backend/.env
+frontend/.env
+backend/users_import.json
+
 *token.json*
 *credentials.json*
 
