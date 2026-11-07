@@ -63,7 +63,10 @@ async def register(user_data: UserCreate):
     user_dict["password_hash"] = get_password_hash(password)
     
     user = User(**user_dict)
-    await create_user(user.model_dump())
+    # Keep the public User model free of password data, but persist the hash.
+    user_record = user.model_dump()
+    user_record["password_hash"] = user_dict["password_hash"]
+    await create_user(user_record)
     
     # Create access token
     access_token = create_access_token(data={
